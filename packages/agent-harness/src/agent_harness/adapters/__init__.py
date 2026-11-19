@@ -83,6 +83,7 @@ ADAPTERS = Registry(
             "groq-direct": "agent_harness.adapters.model:GROQ_DIRECT",
             "apim-ai-gateway": "agent_harness.adapters.model:APIM",
             "agentcore-gateway": "agent_harness.adapters.model:AGENTCORE_GATEWAY",
+            "ai-gateway-foundation-model-apis": "agent_harness.adapters.model:DATABRICKS_FM",
             "anthropic": "agent_harness.adapters.model:ANTHROPIC",
         },
         "state": {

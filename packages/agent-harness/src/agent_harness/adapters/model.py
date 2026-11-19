@@ -10,6 +10,13 @@
                       reaches Anthropic directly or any Messages-API endpoint
                       (Databricks Model Serving). Run with an append-only
                       transcript (`Budgets.max_context_chars=None`).
+    ai-gateway-foundation-model-apis
+                      Databricks Foundation Model APIs (and any Databricks Model
+                      Serving endpoint) through Pydantic AI: the workspace's
+                      OpenAI-compatible `/serving-endpoints`, a bearer token
+                      (a personal access token, or an OAuth token for a service
+                      principal; the Databricks stack, T-133). AI Gateway sits in
+                      front of the same URL, so turning it on changes no code.
     agentcore-gateway AgentCore Gateway's OpenAI-compatible inference endpoint,
                       through Pydantic AI, each request signed with the ECS
                       task's role (SigV4), or a bearer token (the AWS stack)
@@ -87,6 +94,11 @@ async def _groq(wiring: Wiring) -> AsyncIterator[LLMClient]:
 @asynccontextmanager
 async def _apim(wiring: Wiring) -> AsyncIterator[LLMClient]:
     yield _pydantic_ai(wiring, key_header=str(wiring.settings["key_header"]))
+
+
+@asynccontextmanager
+async def _databricks(wiring: Wiring) -> AsyncIterator[LLMClient]:
+    yield _pydantic_ai(wiring, key_header=None)
 
 
 @asynccontextmanager
@@ -168,6 +180,13 @@ APIM = Adapter(
     hooks=("choice",),
 )
 
+DATABRICKS_FM = Adapter(
+    "model",
+    "ai-gateway-foundation-model-apis",
+    _databricks,
+    {**KEYED, "base_url": Setting(required=True)},
+    hooks=("choice",),
+)
 ANTHROPIC = Adapter(
     "model",
     "anthropic",
@@ -198,6 +217,7 @@ __all__ = [
     "ANTHROPIC",
     "APIM",
     "APIM_KEY_HEADER",
+    "DATABRICKS_FM",
     "GROQ_DIRECT",
     "LITELLM_PROXY",
     "SCRIPTED",

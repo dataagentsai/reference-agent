@@ -141,6 +141,12 @@ MODEL_ADAPTERS: list[tuple[str, dict[str, Any], str]] = [
         {"api_key": "k-1", "base_url": "http://apim.test/v1"},
         "ocp-apim-subscription-key",
     ),
+    # Databricks Foundation Model APIs: the workspace's OpenAI-compatible /serving-endpoints, a bearer token.
+    (
+        "ai-gateway-foundation-model-apis",
+        {"api_key": "k-1", "base_url": "https://dbc-test.cloud.databricks.com/serving-endpoints"},
+        "authorization",
+    ),
     # Signed with the role's key id "k-1": SigV4 names it in the Authorization
     # header's Credential, and never sends the secret half.
     (
@@ -1039,7 +1045,7 @@ REFUSED: list[tuple[str, str, str, str]] = [
         "an adapter nobody registered",
         "  model: {adapter: crystal-ball}\n",
         "",
-        "has no 'crystal-ball'; known: agentcore-gateway, anthropic, apim-ai-gateway",
+        "has no 'crystal-ball'; known: agentcore-gateway, ai-gateway-foundation-model-apis, anthropic, apim-ai-gateway",
     ),
     ("a port nobody composes", "  oracle: {adapter: x}\n", "", "unknown field 'oracle'"),
     (
