@@ -202,6 +202,11 @@ async def test_the_model_port(
         (sent,) = seen
         assert "k-1" in sent.headers.get(key_at, "")
         assert json.loads(sent.content)["messages"][-1]["content"] == "Where is AB-10010?"
+        if name == "ai-gateway-foundation-model-apis":
+            sent_body = json.loads(sent.content)
+            # Databricks rejects `max_completion_tokens` (400); the output cap must travel as `max_tokens`.
+            assert "max_completion_tokens" not in sent_body
+            assert "max_tokens" in sent_body
         if name == "agentcore-gateway" and settings.get("auth", "iam") == "iam":
             signed = sent.headers["authorization"]
             assert signed.startswith("AWS4-HMAC-SHA256 Credential=k-1/")

@@ -69,7 +69,9 @@ async def _litellm(wiring: Wiring) -> AsyncIterator[LLMClient]:
     yield ResilientLLM(client)
 
 
-def _pydantic_ai(wiring: Wiring, *, key_header: str | None) -> LLMClient:
+def _pydantic_ai(
+    wiring: Wiring, *, key_header: str | None, max_completion_tokens: bool = True
+) -> LLMClient:
     from agent_harness.llm.pydantic_ai import openai_compatible
 
     choice: Any = wiring.hooks["choice"]
@@ -82,6 +84,7 @@ def _pydantic_ai(wiring: Wiring, *, key_header: str | None) -> LLMClient:
             temperature=choice.temperature,
             key_header=key_header,
             http_client=wiring.hooks.get("http_client"),
+            max_completion_tokens=max_completion_tokens,
         )
     )
 
@@ -98,7 +101,8 @@ async def _apim(wiring: Wiring) -> AsyncIterator[LLMClient]:
 
 @asynccontextmanager
 async def _databricks(wiring: Wiring) -> AsyncIterator[LLMClient]:
-    yield _pydantic_ai(wiring, key_header=None)
+    # Foundation Model APIs reject `max_completion_tokens` (400, found running AG-113 on 19 Nov 2026): send `max_tokens`.
+    yield _pydantic_ai(wiring, key_header=None, max_completion_tokens=False)
 
 
 @asynccontextmanager

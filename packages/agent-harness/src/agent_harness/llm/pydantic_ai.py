@@ -42,6 +42,7 @@ from pydantic_ai.exceptions import (
 )
 from pydantic_ai.models import Model, ModelRequestParameters
 from pydantic_ai.models.openai import OpenAIChatModel
+from pydantic_ai.profiles.openai import OpenAIModelProfile
 from pydantic_ai.providers.azure import AzureProvider
 from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.settings import ModelSettings
@@ -315,8 +316,12 @@ def openai_compatible(
     key_header: str | None = None,
     timeout_s: float = 60.0,
     http_client: Any = None,
+    max_completion_tokens: bool = True,
 ) -> PydanticAIClient:
     """Groq directly, or APIM in front of it: any OpenAI-compatible endpoint.
+
+    `max_completion_tokens=False` sends the output cap as `max_tokens`, for an endpoint that rejects the newer
+    field (Databricks Foundation Model APIs answer 400 "unknown field max_completion_tokens", 19 Nov 2026).
 
     With `key_header`, the key is APIM's subscription key and travels in that
     header only; the gateway puts the backend's own key on the call it forwards.
@@ -330,7 +335,8 @@ def openai_compatible(
         timeout=timeout_s,
         http_client=gateway.listening(http_client or DefaultAsyncHttpxClient()),
     )
-    chat = OpenAIChatModel(model, provider=OpenAIProvider(openai_client=sdk))
+    profile = None if max_completion_tokens else OpenAIModelProfile(openai_chat_supports_max_completion_tokens=False)
+    chat = OpenAIChatModel(model, provider=OpenAIProvider(openai_client=sdk), profile=profile)
     return PydanticAIClient(chat, provider=provider, base_url=base_url, temperature=temperature)
 
 
