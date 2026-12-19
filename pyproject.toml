@@ -46,7 +46,7 @@ dev = [
     "agenttwin",
     # The harness's Azure and AWS adapters (T-099, T-123), so their tests run; no runtime
     # dependency of this agent, whose default provider stays as it was.
-    "agent-harness[azure,aws]",
+    "agent-harness[azure,aws,langgraph]",
     "import-linter>=2.0",
     "pytest>=8.0",
     "pytest-asyncio>=0.24",
@@ -417,5 +417,20 @@ ignore_imports = [
     "agent_harness.approvals.dbos -> dbos.*",
     "agent_harness.escalation.dbos -> dbos",
     "agent_harness.escalation.dbos -> dbos.*",
+]
+unmatched_ignore_imports_alerting = "none"
+
+[[tool.importlinter.contracts]]
+# Step 1 of the march, T-036: LangGraph owns the loop in one package, and nothing
+# else knows it, so a new module inherits the ban.
+name = "Only the harness's LangGraph adapter knows LangGraph"
+type = "forbidden"
+source_modules = ["support_agent", "agent_harness"]
+forbidden_modules = ["langgraph"]
+ignore_imports = [
+    "agent_harness.frameworks.langgraph -> langgraph",
+    "agent_harness.frameworks.langgraph -> langgraph.*",
+    "agent_harness.frameworks.langgraph.* -> langgraph",
+    "agent_harness.frameworks.langgraph.* -> langgraph.*",
 ]
 unmatched_ignore_imports_alerting = "none"

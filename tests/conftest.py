@@ -45,7 +45,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         "--loop",
         default="ours",
-        choices=("ours", "pydantic-ai"),
+        choices=("ours", "pydantic-ai", "langgraph"),
         help="which loop owner runs every turn: ours, or a framework's (the march's Step 1)",
     )
 
@@ -59,11 +59,13 @@ def loop_owner(request: pytest.FixtureRequest) -> Iterator[str]:
     if owner == "ours":
         yield owner
         return
-    import agent_harness.loop as ours
-    from agent_harness.frameworks import pydantic_ai
+    import importlib
 
+    import agent_harness.loop as ours
+
+    owned = importlib.import_module("agent_harness.frameworks." + owner.replace("-", "_"))
     with pytest.MonkeyPatch.context() as patched:
-        patched.setattr(ours, "run", pydantic_ai.run)
+        patched.setattr(ours, "run", owned.run)
         yield owner
 
 

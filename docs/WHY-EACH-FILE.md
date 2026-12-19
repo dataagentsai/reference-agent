@@ -84,6 +84,10 @@ These name their statement in the file. Extracted mechanically, not asserted.
 | `frameworks/pydantic_ai/policy.py` | AHC-0093, AHC-0094 |
 | `frameworks/pydantic_ai/tools.py` | AHC-0107, AHC-0057 |
 | `frameworks/pydantic_ai/turn.py` | AHC-0022 |
+| `frameworks/turn.py` | AHC-0022 |
+| `frameworks/steps.py` | AHC-0007, AHC-0030, AHC-0097, AHC-0096 |
+| `frameworks/langgraph/__init__.py` | AHC-0022, AAC-0055, AHC-0118 |
+| `frameworks/langgraph/graph.py` | AHC-0107, AHC-0093, AHC-0094, AHC-0097 |
 | `loop/ends.py` | AAC-0055, AHC-0025, AHC-0096 |
 | `loop/freshness.py` | AAC-0113, AHC-0103, AHC-0107 |
 | `loop/screen.py` | AAC-0051 |

@@ -122,6 +122,10 @@ MECHANISM = {
     "frameworks/pydantic_ai/policy.py",
     "frameworks/pydantic_ai/tools.py",
     "frameworks/pydantic_ai/turn.py",
+    "frameworks/turn.py",  # shared by every framework's loop
+    "frameworks/steps.py",
+    "frameworks/langgraph/__init__.py",  # LangGraph owning the loop (Step 1, T-036)
+    "frameworks/langgraph/graph.py",
     "loop/ends.py",
     "loop/freshness.py",
     "loop/plan.py",

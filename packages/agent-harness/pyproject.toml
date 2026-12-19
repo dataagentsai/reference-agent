@@ -51,6 +51,10 @@ aws = [
     "dbos>=1.0",
 ]
 
+# A framework owning the loop (the march's Step 1): LangGraph, imported only by
+# `frameworks.langgraph`.
+langgraph = ["langgraph>=1.0"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
