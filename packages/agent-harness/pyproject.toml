@@ -54,6 +54,8 @@ aws = [
 # A framework owning the loop (the march's Step 1): LangGraph, imported only by
 # `frameworks.langgraph`.
 langgraph = ["langgraph>=1.0"]
+# The Claude Agent SDK owning the loop (T-037), imported only by `frameworks.claude_agent_sdk`.
+claude-agent-sdk = ["claude-agent-sdk>=0.1"]
 
 [build-system]
 requires = ["hatchling"]

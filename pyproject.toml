@@ -46,7 +46,7 @@ dev = [
     "agenttwin",
     # The harness's Azure and AWS adapters (T-099, T-123), so their tests run; no runtime
     # dependency of this agent, whose default provider stays as it was.
-    "agent-harness[azure,aws,langgraph]",
+    "agent-harness[azure,aws,langgraph,claude-agent-sdk]",
     "import-linter>=2.0",
     "pytest>=8.0",
     "pytest-asyncio>=0.24",
@@ -432,5 +432,18 @@ ignore_imports = [
     "agent_harness.frameworks.langgraph -> langgraph.*",
     "agent_harness.frameworks.langgraph.* -> langgraph",
     "agent_harness.frameworks.langgraph.* -> langgraph.*",
+]
+unmatched_ignore_imports_alerting = "none"
+
+[[tool.importlinter.contracts]]
+# Step 1 of the march, T-037: the Claude Agent SDK owns the loop in one package, and
+# nothing else knows it, so a new module inherits the ban.
+name = "Only the harness's Claude Agent SDK adapter knows the Claude Agent SDK"
+type = "forbidden"
+source_modules = ["support_agent", "agent_harness"]
+forbidden_modules = ["claude_agent_sdk"]
+ignore_imports = [
+    "agent_harness.frameworks.claude_agent_sdk -> claude_agent_sdk",
+    "agent_harness.frameworks.claude_agent_sdk.* -> claude_agent_sdk",
 ]
 unmatched_ignore_imports_alerting = "none"

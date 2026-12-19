@@ -126,6 +126,10 @@ MECHANISM = {
     "frameworks/steps.py",
     "frameworks/langgraph/__init__.py",  # LangGraph owning the loop (Step 1, T-036)
     "frameworks/langgraph/graph.py",
+    "frameworks/claude_agent_sdk/__init__.py",  # the Claude Agent SDK owning the loop (T-037)
+    "frameworks/claude_agent_sdk/hooks.py",
+    "frameworks/claude_agent_sdk/live.py",
+    "frameworks/claude_agent_sdk/tools.py",
     "loop/ends.py",
     "loop/freshness.py",
     "loop/plan.py",
