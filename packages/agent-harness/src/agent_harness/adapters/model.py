@@ -101,7 +101,7 @@ async def _apim(wiring: Wiring) -> AsyncIterator[LLMClient]:
 
 @asynccontextmanager
 async def _databricks(wiring: Wiring) -> AsyncIterator[LLMClient]:
-    # Foundation Model APIs reject `max_completion_tokens` (400, found running AG-113 on 19 Nov 2026): send `max_tokens`.
+    # Foundation Model APIs answer 400 to `max_completion_tokens` (19 Nov 2026): send `max_tokens`.
     yield _pydantic_ai(wiring, key_header=None, max_completion_tokens=False)
 
 

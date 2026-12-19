@@ -141,7 +141,7 @@ MODEL_ADAPTERS: list[tuple[str, dict[str, Any], str]] = [
         {"api_key": "k-1", "base_url": "http://apim.test/v1"},
         "ocp-apim-subscription-key",
     ),
-    # Databricks Foundation Model APIs: the workspace's OpenAI-compatible /serving-endpoints, a bearer token.
+    # Databricks Foundation Model APIs: the workspace's OpenAI-compatible endpoint, a bearer token.
     (
         "ai-gateway-foundation-model-apis",
         {"api_key": "k-1", "base_url": "https://dbc-test.cloud.databricks.com/serving-endpoints"},
@@ -204,7 +204,7 @@ async def test_the_model_port(
         assert json.loads(sent.content)["messages"][-1]["content"] == "Where is AB-10010?"
         if name == "ai-gateway-foundation-model-apis":
             sent_body = json.loads(sent.content)
-            # Databricks rejects `max_completion_tokens` (400); the output cap must travel as `max_tokens`.
+            # Databricks rejects `max_completion_tokens` (400): the cap must travel as `max_tokens`.
             assert "max_completion_tokens" not in sent_body
             assert "max_tokens" in sent_body
         if name == "agentcore-gateway" and settings.get("auth", "iam") == "iam":
@@ -1050,7 +1050,8 @@ REFUSED: list[tuple[str, str, str, str]] = [
         "an adapter nobody registered",
         "  model: {adapter: crystal-ball}\n",
         "",
-        "has no 'crystal-ball'; known: agentcore-gateway, ai-gateway-foundation-model-apis, anthropic, apim-ai-gateway",
+        "has no 'crystal-ball'; known: agentcore-gateway, ai-gateway-foundation-model-apis, "
+        "anthropic, apim-ai-gateway",
     ),
     ("a port nobody composes", "  oracle: {adapter: x}\n", "", "unknown field 'oracle'"),
     (

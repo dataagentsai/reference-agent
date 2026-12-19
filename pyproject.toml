@@ -217,6 +217,9 @@ layers = [
     "serve | portal | channel | watch",
     "reviewer",
     "entrypoint",
+    # A framework's loop behind `loop.run`'s signature (the march's Step 1):
+    # above the loop, because it reuses the loop's own ends, plan and screen.
+    "frameworks",
     "loop",
     "context | tools | approvals | escalation | evals",
     "llm | state | policy | cost | requests | erasure | resilience | flow | identity | cassette",
@@ -366,16 +369,23 @@ ignore_imports = [
 unmatched_ignore_imports_alerting = "none"
 
 [[tool.importlinter.contracts]]
-# T-099. The same fail-closed ban as the provider SDK's, one module narrower:
-# Pydantic AI is the Azure stack's model layer underneath `LLMClient`, never the
-# loop, so exactly one adapter knows it and a new module inherits the ban.
-name = "Only the harness's Pydantic AI adapter knows Pydantic AI"
+# T-099. The same fail-closed ban as the provider SDK's, two places narrower:
+# Pydantic AI is the Azure stack's model layer underneath `LLMClient`
+# (`llm.pydantic_ai`), and, as Step 1 of the march, a loop owner behind
+# `loop.run`'s signature (`frameworks.pydantic_ai`). Nothing else knows it, and a
+# new module inherits the ban.
+name = "Only the harness's Pydantic AI adapters know Pydantic AI"
 type = "forbidden"
 source_modules = ["support_agent", "agent_harness"]
 forbidden_modules = ["pydantic_ai"]
 ignore_imports = [
     "agent_harness.llm.pydantic_ai -> pydantic_ai",
     "agent_harness.llm.pydantic_ai -> pydantic_ai.*",
+    # Step 1 of the march: Pydantic AI owning the loop, in its own package.
+    "agent_harness.frameworks.pydantic_ai -> pydantic_ai",
+    "agent_harness.frameworks.pydantic_ai -> pydantic_ai.*",
+    "agent_harness.frameworks.pydantic_ai.* -> pydantic_ai",
+    "agent_harness.frameworks.pydantic_ai.* -> pydantic_ai.*",
 ]
 unmatched_ignore_imports_alerting = "none"
 

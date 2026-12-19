@@ -42,6 +42,29 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         action="store_true",
         help="write the generated Assurance Map to evals/",
     )
+    parser.addoption(
+        "--loop",
+        default="ours",
+        choices=("ours", "pydantic-ai"),
+        help="which loop owner runs every turn: ours, or a framework's (the march's Step 1)",
+    )
+
+
+@pytest.fixture(autouse=True, scope="session")
+def loop_owner(request: pytest.FixtureRequest) -> Iterator[str]:
+    """With `--loop pydantic-ai`, the whole suite runs with Pydantic AI owning the
+    loop: `loop.run` is the one seam every caller goes through (the agent's
+    `loop` module forwards to it), so no test changes to be judged by it."""
+    owner = str(request.config.getoption("--loop"))
+    if owner == "ours":
+        yield owner
+        return
+    import agent_harness.loop as ours
+    from agent_harness.frameworks import pydantic_ai
+
+    with pytest.MonkeyPatch.context() as patched:
+        patched.setattr(ours, "run", pydantic_ai.run)
+        yield owner
 
 
 def pytest_configure(config: pytest.Config) -> None:

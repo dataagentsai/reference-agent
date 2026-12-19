@@ -77,6 +77,13 @@ These name their statement in the file. Extracted mechanically, not asserted.
 | `llm/__init__.py` | AAC-0009, AHC-0001, AHC-0022, AHC-0024 |
 | `loop/__init__.py` | AAC-0009, AAC-0054, AAC-0055, AHC-0001, AHC-0107, AHC-0108 |
 | `loop/dispatch.py` | AAC-0051, AAC-0052, AHC-0104 |
+| `frameworks/__init__.py` | AHC-0022 |
+| `frameworks/pydantic_ai/__init__.py` | AHC-0022, AAC-0055, AHC-0118 |
+| `frameworks/pydantic_ai/cost.py` | AHC-0007, AHC-0030 |
+| `frameworks/pydantic_ai/model.py` | AHC-0022, AAC-0055, AHC-0097 |
+| `frameworks/pydantic_ai/policy.py` | AHC-0093, AHC-0094 |
+| `frameworks/pydantic_ai/tools.py` | AHC-0107, AHC-0057 |
+| `frameworks/pydantic_ai/turn.py` | AHC-0022 |
 | `loop/ends.py` | AAC-0055, AHC-0025, AHC-0096 |
 | `loop/freshness.py` | AAC-0113, AHC-0103, AHC-0107 |
 | `loop/screen.py` | AAC-0051 |

@@ -696,17 +696,23 @@ dependencies = [
 requires-dist = [
     { name = "azure-ai-evaluation", marker = "extra == 'azure'", specifier = "==1.18.9" },
     { name = "azure-identity", marker = "extra == 'appinsights'", specifier = "==1.26.0" },
+    { name = "azure-monitor-opentelemetry-exporter", marker = "extra == 'appinsights-write'", specifier = ">=1.0.0b40" },
     { name = "azure-monitor-query", marker = "extra == 'appinsights'", specifier = "==2.0.0" },
+    { name = "boto3", marker = "extra == 'aws'", specifier = ">=1.40" },
     { name = "deepeval", marker = "extra == 'deepeval'", specifier = "==4.3.1" },
+    { name = "duckdb", marker = "extra == 'history'", specifier = ">=1.1" },
+    { name = "duckdb", marker = "extra == 'mcp'", specifier = ">=1.1" },
     { name = "langchain-community", marker = "extra == 'ragas'", specifier = "==0.4.1" },
     { name = "llm-cost-explainer", marker = "extra == 'cost'", git = "https://github.com/basantchoudhary/llm-cost-explainer" },
+    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=2.3" },
     { name = "openai", marker = "extra == 'judge'", specifier = ">=1.50" },
     { name = "opentelemetry-api", marker = "extra == 'otel'", specifier = ">=1.39" },
+    { name = "opentelemetry-sdk", marker = "extra == 'appinsights-write'", specifier = ">=1.39" },
     { name = "presidio-analyzer", marker = "extra == 'presidio'", specifier = "==2.2.364" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "ragas", marker = "extra == 'ragas'", specifier = "==0.4.3" },
 ]
-provides-extras = ["judge", "azure", "deepeval", "ragas", "presidio", "appinsights", "otel", "cost"]
+provides-extras = ["judge", "azure", "deepeval", "ragas", "presidio", "appinsights", "aws", "otel", "history", "mcp", "appinsights-write", "cost"]
 
 [package.metadata.requires-dev]
 dev = [

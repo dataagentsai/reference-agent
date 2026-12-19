@@ -151,18 +151,13 @@ def from_response(response: pa.ModelResponse) -> ModelResponse:
     text = "".join(p.content for p in response.parts if isinstance(p, pa.TextPart))
     usage = response.usage
     if not text.strip() and not calls:
+        spent = " — the output budget was spent before an answer began"
+        cause = spent if response.finish_reason == "length" else ""
         raise ModelMalformed(
-            "the model returned neither text nor a tool call after "
-            f"{usage.output_tokens} output tokens"
-            + (
-                " — the output budget was spent before an answer began"
-                if response.finish_reason == "length"
-                else ""
-            ),
+            f"the model returned no text or tool call after {usage.output_tokens} tokens{cause}",
             raw=text,
         )
-    # The provider's own word for why it stopped, where it gave one, so the loop
-    # reads `length` and `tool_calls` as it does from the other client.
+    # The provider's own stop word, so the loop reads `length` and `tool_calls` as elsewhere.
     details = response.provider_details or {}
     return ModelResponse(
         text=text,
@@ -320,8 +315,7 @@ def openai_compatible(
 ) -> PydanticAIClient:
     """Groq directly, or APIM in front of it: any OpenAI-compatible endpoint.
 
-    `max_completion_tokens=False` sends the output cap as `max_tokens`, for an endpoint that rejects the newer
-    field (Databricks Foundation Model APIs answer 400 "unknown field max_completion_tokens", 19 Nov 2026).
+    `max_completion_tokens=False` sends `max_tokens` (Databricks answers 400 otherwise).
 
     With `key_header`, the key is APIM's subscription key and travels in that
     header only; the gateway puts the backend's own key on the call it forwards.
@@ -335,7 +329,8 @@ def openai_compatible(
         timeout=timeout_s,
         http_client=gateway.listening(http_client or DefaultAsyncHttpxClient()),
     )
-    profile = None if max_completion_tokens else OpenAIModelProfile(openai_chat_supports_max_completion_tokens=False)
+    legacy = OpenAIModelProfile(openai_chat_supports_max_completion_tokens=False)
+    profile = None if max_completion_tokens else legacy
     chat = OpenAIChatModel(model, provider=OpenAIProvider(openai_client=sdk), profile=profile)
     return PydanticAIClient(chat, provider=provider, base_url=base_url, temperature=temperature)
 

@@ -115,6 +115,13 @@ MECHANISM = {
     "llm/gateway.py",  # what a gateway said about a call: Content Safety's header (A9)
     "loop/__init__.py",
     "loop/dispatch.py",
+    "frameworks/__init__.py",  # Pydantic AI owning the loop (Step 1)
+    "frameworks/pydantic_ai/__init__.py",
+    "frameworks/pydantic_ai/cost.py",
+    "frameworks/pydantic_ai/model.py",
+    "frameworks/pydantic_ai/policy.py",
+    "frameworks/pydantic_ai/tools.py",
+    "frameworks/pydantic_ai/turn.py",
     "loop/ends.py",
     "loop/freshness.py",
     "loop/plan.py",
